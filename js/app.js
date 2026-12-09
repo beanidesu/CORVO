@@ -19,6 +19,20 @@
   const projetoPorId = (id) => D.projetos.find((p) => p.id === id);
   const doArea = (id) => D.projetos.filter((p) => p.area === id);
   const pasta = (p) => "assets/projetos/" + p.id + "/";
+  const capaSrc = (p) => p.capaUrl || pasta(p) + "capa." + EXT;
+  const galSrc = (p, k) => (p.imagens && p.imagens[k]) || pasta(p) + String(k + 1).padStart(2, "0") + "." + EXT;
+  /* vídeos: aceita o endereço normal do Vimeo (ou do YouTube) e converte para o de incorporar */
+  function embed(u) {
+    u = String(u || "").trim();
+    let m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/i);
+    if (m && /player\.vimeo\.com/i.test(u)) return u;
+    if (m) return "https://player.vimeo.com/video/" + m[1] + "?dnt=1" + (m[2] ? "&h=" + m[2] : "");
+    m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{6,})/i);
+    if (m) return "https://www.youtube-nocookie.com/embed/" + m[1];
+    return u;
+  }
+  const videosDe = (p) => (p.videos && p.videos.length ? p.videos : p.video && p.videoUrl ? [p.videoUrl] : [])
+    .map((v) => (typeof v === "string" ? { url: v } : v));
   const nProj = (n) => n + (n === 1 ? " projeto" : " projetos");
   const reduzir = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -58,7 +72,7 @@
     const a = areaPorId(p.area);
     return (
       '<a class="cartao" href="#projeto-' + p.id + '">' +
-      slot({ src: pasta(p) + "capa." + EXT, ratio: ratio || "1/1", rotulo: "capa." + EXT, caminho: pasta(p), alt: p.titulo + ", " + p.tipo }) +
+      slot({ src: capaSrc(p), ratio: ratio || "1/1", rotulo: "capa." + EXT, caminho: pasta(p), alt: p.titulo + ", " + p.tipo }) +
       '<div class="info"><h3>' + esc(p.titulo) + '</h3><span class="seta" aria-hidden="true">→</span>' +
       '<span class="tipo">' + esc(p.tipo) + (comArea ? " · " + esc(a.nome) : "") + "</span></div></a>"
     );
@@ -218,17 +232,17 @@
     const r = (p.capa || "16/9").split("/");
     const horizontal = r[0] / r[1] >= 1.4;
     const hero = horizontal
-      ? '<div class="wrap proj-capa">' + slot({ src: pasta(p) + "capa." + EXT, ratio: p.capa, rotulo: "capa." + EXT, caminho: pasta(p), alt: p.titulo + ", " + p.tipo }) + "</div>"
+      ? '<div class="wrap proj-capa">' + slot({ src: capaSrc(p), ratio: p.capa, rotulo: "capa." + EXT, caminho: pasta(p), alt: p.titulo + ", " + p.tipo }) + "</div>"
       : "";
     const textos = (p.texto || []).map((t) => "<p>" + esc(t) + "</p>").join("");
     const partes = p.partes ? '<ul class="partes">' + p.partes.map((t) => '<li><span class="marca">.</span>' + esc(t) + "</li>").join("") + "</ul>" : "";
-    const video = p.video
-      ? '<div class="wrap proj-capa">' + slot({ ratio: "16/9", rotulo: "vídeo", caminho: p.videoUrl ? "" : "videoUrl em js/data.js", video: true, iframe: p.videoUrl || "", alt: "vídeo: " + p.titulo }) + "</div>"
-      : "";
+    const video = videosDe(p)
+      .map((v, k, todos) => '<div class="wrap proj-capa">' + slot({ ratio: "16/9", rotulo: "vídeo", caminho: "", video: true, iframe: embed(v.url), alt: (v.titulo || "vídeo") + ": " + p.titulo + (todos.length > 1 ? " (" + (k + 1) + ")" : "") }) + "</div>")
+      .join("");
     const gal = (p.slots || []).map((s, k) => {
       const q = s.split(":");
       const nome = String(k + 1).padStart(2, "0");
-      return '<div class="' + q[0] + '">' + slot({ src: pasta(p) + nome + "." + EXT, ratio: q[1], rotulo: nome + "." + EXT, caminho: pasta(p), alt: p.titulo + ", imagem " + (k + 1) }) + "</div>";
+      return '<div class="' + q[0] + '">' + slot({ src: galSrc(p, k), ratio: q[1], rotulo: nome + "." + EXT, caminho: pasta(p), alt: p.titulo + ", imagem " + (k + 1) }) + "</div>";
     }).join("");
     const html =
       '<article class="escuro"><header class="pag-topo proj-topo"><div class="wrap">' +
@@ -321,7 +335,7 @@
       '<div class="campo-duplo"><div class="campo"><label for="f-nome">nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>' +
       '<div class="campo"><label for="f-email">email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div></div>' +
       '<div class="campo"><label for="f-tipo">sobre o quê</label><select id="f-tipo" name="tipo">' +
-      ["design gráfico", "vídeo e animação", "game design", "web e digital", "fotografia", "outra coisa"].map((t) => "<option>" + t + "</option>").join("") + "</select></div>" +
+      ["design gráfico", "branding", "design editorial", "vídeo e animação", "game design", "web e digital", "fotografia", "outra coisa"].map((t) => "<option>" + t + "</option>").join("") + "</select></div>" +
       '<div class="campo"><label for="f-msg">mensagem</label><textarea id="f-msg" name="msg" required></textarea></div>' +
       '<button class="pilula" type="submit">— preparar mensagem</button>' +
       '<div class="resultado" id="resultado" role="status" aria-live="polite"></div></form></div></div></section></div>';

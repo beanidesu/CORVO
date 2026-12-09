@@ -23,7 +23,7 @@ window.CORVO = {
     redes: [
       { nome: "instagram", url: "#" },
       { nome: "linkedin", url: "https://www.linkedin.com/in/beatriz-almeida-b3a7a2350" },
-      { nome: "behance", url: "#" }
+      { nome: "behance", url: "https://www.behance.net/beatrizalmeida37" }
     ],
     extensaoImagens: "jpg",
     ano: 2026
@@ -34,7 +34,9 @@ window.CORVO = {
   areas: [
     { id: "game-design", nome: "game design", texto: "mundos, regras e personagens. conceitos de videojogo e jogos de cartas." },
     { id: "multimedia", nome: "multimédia e animação", texto: "vídeo, cinema e movimento. campanhas, curtas e introduções." },
-    { id: "design-grafico", nome: "design gráfico", texto: "marcas, campanhas e papel. press kits, cartazes, zines e material de evento." },
+    { id: "design-grafico", nome: "design gráfico", texto: "campanhas e papel. press kits, cartazes e material de evento." },
+    { id: "branding", nome: "branding", texto: "marcas e sistemas de identidade, da estratégia ao manual de normas." },
+    { id: "design-editorial", nome: "design editorial", texto: "revistas e zines. a página como espaço onde a história se conta." },
     { id: "digital", nome: "web e digital", texto: "ecrãs e redes sociais. landing pages e peças digitais para eventos." },
     { id: "fotografia", nome: "fotografia", texto: "o olhar documental." }
   ],
@@ -112,15 +114,17 @@ window.CORVO = {
 
     /* ---------- design gráfico ---------- */
     {
-      id: "nacional-press-kits", area: "design-grafico", titulo: "Nacional", tipo: "press kit campanha massa mãe",
+      id: "nacional-press-kits", area: "design-grafico", titulo: "Nacional", tipo: "press kits e campanhas",
       origem: "cliente", cliente: "Nacional", papel: "design gráfico",
-      resumo: "press kits em monofolha: Páscoa, campanha Massa Mãe e Verão Marinheiras.",
+      resumo: "press kits e campanhas em monofolha: Páscoa, Massa Mãe e Verão Marinheiras.",
       texto: [
-        "kit «Pão Massa Mãe, feito por ti» para a nova linha de farinhas Nacional: caixa, autocolante da tampa e monofolhas com a receita de pão de sementes, para fazer em casa."
+        "Páscoa: anúncio com o coelho e o ovo («a Páscoa já passou… mas com as farinhas Nacional, o carinho chega sempre a tempo») e a caixa de oferta com farinhas Nacional.",
+        "Massa Mãe: kit «Pão Massa Mãe, feito por ti» para a nova linha de farinhas Nacional, com caixa, autocolante da tampa e monofolhas com a receita de pão de sementes, para fazer em casa.",
+        "Verão Marinheiras: monofolha «Marinheiras à vista.», com a gama de Marinheiras Nacional e a novidade Chia Sem Sal 200g."
       ],
-      partes: ["monofolhas de Páscoa", "campanha Massa Mãe", "Verão Marinheiras"],
-      tags: ["press kit", "monofolha"], capa: "7/5", destaque: 5,
-      slots: ["half:4/3", "half:4/3", "half:5/7", "half:5/7"]
+      partes: ["campanha de Páscoa", "campanha Massa Mãe", "Verão Marinheiras"],
+      tags: ["press kit", "monofolha", "campanha"], capa: "7/5", destaque: 5,
+      slots: ["half:585/829", "half:3/4", "half:4/3", "half:4/3", "half:5/7", "half:5/7", "half:7/10", "half:7/10"]
     },
     {
       id: "adidas-press-kit", area: "design-grafico", titulo: "Adidas", tipo: "monofolha de press kit",
@@ -157,9 +161,13 @@ window.CORVO = {
     {
       id: "cartaz-a-musa", area: "design-grafico", titulo: "MUSA", tipo: "cartaz académico",
       origem: "académico",
-      resumo: "cartaz académico para a MUSA.",
-      tags: ["cartaz", "académico"], capa: "5/7",
-      slots: ["half:5/7", "half:5/7", "full:16/9"]
+      resumo: "cartaz académico para a MUSA, com os esboços e o estudo das personagens.",
+      texto: [
+        "do caderno ao desenho final: apontamentos e esboços em papel, o estudo das personagens a preto e branco e o cartaz, em vermelho."
+      ],
+      partes: ["cartaz", "esboços", "personagens"],
+      tags: ["cartaz", "académico", "ilustração"], capa: "5/7",
+      slots: ["half:5/7", "half:5/7", "full:16/9", "third:9/16", "third:9/16", "third:9/16", "half:1/1", "half:1/1"]
     },
     {
       id: "voucher-rosa-teixeira", area: "design-grafico", titulo: "Rosa & Teixeira", tipo: "voucher de oferta",
@@ -171,8 +179,38 @@ window.CORVO = {
       tags: ["voucher", "impressão"], capa: "4/3",
       slots: ["full:16/9", "half:3/4", "half:3/4", "half:9/4", "half:9/4", "half:9/4", "half:9/4", "half:9/4", "half:9/4"]
     },
+
+    /* ---------- branding ---------- */
     {
-      id: "zine-comica", area: "design-grafico", titulo: "Tenho medo de morrer, mas viver assusta-me", tipo: "zine",
+      id: "arena-360", area: "branding", titulo: "Arena 360", tipo: "identidade visual de evento",
+      origem: "académico · IADE", ano: "2026",
+      resumo: "identidade visual para um evento universitário sobre jornalismo, desporto e sociedade.",
+      texto: [
+        "a Arena 360 reúne estudantes, especialistas e público para discutir o desporto como fenómeno social, cultural e mediático. o nome junta o espaço onde o desporto acontece, a arena, à visão completa do 360: um olhar crítico e multidisciplinar sobre o desporto para além do jogo.",
+        "o projeto vai da estratégia de marca ao manual de normas: propósito, missão, valores e persona, logótipo, cores a preto, amarelo e branco, tipografia com Acumin e Satoshi, iconografia, padrões e aplicações em material de evento e merchandise.",
+        "a estratégia de marca foi desenvolvida em grupo, com Marco Zou e Rafael Santos."
+      ],
+      partes: ["estratégia de marca", "logótipo", "manual de normas", "aplicações e merchandise"],
+      tags: ["branding", "identidade visual", "evento"], capa: "16/9",
+      slots: ["half:16/9", "half:16/9", "half:16/9", "half:16/9", "full:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "full:16/9", "full:16/9"]
+    },
+
+    /* ---------- design editorial ---------- */
+    {
+      id: "sync-revista", area: "design-editorial", titulo: "SYNC", tipo: "revista",
+      origem: "académico · IADE", ano: "2026", papel: "design editorial",
+      resumo: "revista de desporto e cultura para a Geração Z, entre o físico e o digital.",
+      texto: [
+        "a SYNC é uma revista para jovens adultos da Geração Z, dividida em duas secções: Fit Well, sobre corpo, movimento e wellness, e Off Meta, sobre gaming, eSports e cultura tecnológica. o título é a metáfora da ligação entre os dois mundos.",
+        "o projeto gráfico representa essa dualidade: tipografia contemporânea de forte presença editorial, grelha modular flexível, títulos de grande escala, fotografia expressiva e um ritmo que alterna páginas densas de texto com momentos de pausa.",
+        "revista de 48 páginas, paginada com Early Sans, Satoshi e Ethnocentric."
+      ],
+      partes: ["conceito editorial", "projeto gráfico", "paginação", "mockups"],
+      tags: ["revista", "editorial", "paginação"], capa: "7/10",
+      slots: ["half:16/9", "half:16/9", "half:16/9", "half:16/9", "full:16/9", "third:16/9", "third:16/9", "third:16/9", "half:1.372/1", "half:1.372/1", "half:1.372/1", "half:1.372/1", "half:1.372/1", "half:1.372/1", "half:1.372/1", "half:1.372/1", "half:1.372/1", "half:1.372/1"]
+    },
+    {
+      id: "zine-comica", area: "design-editorial", titulo: "Tenho medo de morrer, mas viver assusta-me", tipo: "zine",
       resumo: "zine cómica sobre situações bizarras da vida.",
       texto: [
         "zine autoral de 140 x 120 mm sobre existir, a monotonia e a efemeridade, em pequenos painéis ilustrados.",
@@ -217,6 +255,30 @@ window.CORVO = {
       ],
       tags: ["fotografia", "documental"], capa: "3/2",
       slots: ["half:4/3", "half:4/3", "third:3/4", "third:3/4", "third:3/4", "half:4/3", "half:4/3"]
+    },
+    {
+      id: "exposure-study", area: "fotografia", titulo: "Exposure Study", tipo: "estudo de exposição",
+      origem: "estudo",
+      resumo: "o mesmo motivo fotografado com várias exposições, da luz a mais à quase escuridão.",
+      texto: [
+        "estudo de exposição em três pranchas: um carro, árvores e um objeto sobre uma mesa, cada um fotografado em exposições diferentes, da sobre-exposição ao subexposto."
+      ],
+      tags: ["fotografia", "estudo", "exposição"], capa: "1/1",
+      capaUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/2c43cb250770003.6a27182bd87ef.jpg",
+      imagens: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400/466c8b250770003.6a27182bd803c.jpg", "https://mir-s3-cdn-cf.behance.net/project_modules/1400/2c43cb250770003.6a27182bd87ef.jpg", "https://mir-s3-cdn-cf.behance.net/project_modules/1400/d4ed53250770003.6a27182bd842d.jpg"],
+      slots: ["full:1.414/1", "full:1.414/1", "full:1.414/1"]
+    },
+    {
+      id: "depth-of-field", area: "fotografia", titulo: "Depth of Field", tipo: "estudo de profundidade de campo",
+      origem: "estudo",
+      resumo: "o mesmo ramo fotografado com diferentes pontos de focagem e profundidades de campo.",
+      texto: [
+        "quatro fotografias do mesmo ramo, em que o ponto de focagem e a profundidade de campo mudam o que fica nítido e o que se desfaz em desfoque."
+      ],
+      tags: ["fotografia", "estudo", "profundidade de campo"], capa: "1/1",
+      capaUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/d340aa250769699.6a27170863b2c.jpg",
+      imagens: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400/d340aa250769699.6a27170863b2c.jpg"],
+      slots: ["full:1.414/1"]
     }
   ]
 };
