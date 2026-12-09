@@ -21,7 +21,7 @@ window.CORVO = {
     email: "ba.beatrizalmeida@outlook.com",
     /* redes: enquanto o url for "#", a rede fica escondida do site. troca pelo link real para aparecer. */
     redes: [
-      { nome: "instagram", url: "#" },
+      { nome: "instagram", url: "https://www.instagram.com/corvostudiospt/" },
       { nome: "linkedin", url: "https://www.linkedin.com/in/beatriz-almeida-b3a7a2350" },
       { nome: "behance", url: "https://www.behance.net/beatrizalmeida37" }
     ],
