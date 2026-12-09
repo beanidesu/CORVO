@@ -26,7 +26,7 @@
     u = String(u || "").trim();
     let m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/i);
     if (m && /player\.vimeo\.com/i.test(u)) return u;
-    if (m) return "https://player.vimeo.com/video/" + m[1] + "?dnt=1" + (m[2] ? "&h=" + m[2] : "");
+    if (m) return "https://player.vimeo.com/video/" + m[1] + "?dnt=1&title=0&byline=0&portrait=0" + (m[2] ? "&h=" + m[2] : "");
     m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{6,})/i);
     if (m) return "https://www.youtube-nocookie.com/embed/" + m[1];
     return u;
@@ -236,9 +236,21 @@
       : "";
     const textos = (p.texto || []).map((t) => "<p>" + esc(t) + "</p>").join("");
     const partes = p.partes ? '<ul class="partes">' + p.partes.map((t) => '<li><span class="marca">.</span>' + esc(t) + "</li>").join("") + "</ul>" : "";
-    const video = videosDe(p)
-      .map((v, k, todos) => '<div class="wrap proj-capa">' + slot({ ratio: "16/9", rotulo: "vídeo", caminho: "", video: true, iframe: embed(v.url), alt: (v.titulo || "vídeo") + ": " + p.titulo + (todos.length > 1 ? " (" + (k + 1) + ")" : "") }) + "</div>")
-      .join("");
+    /* vídeos: horizontais em linha inteira; verticais lado a lado (1 ao centro, 2 centrados, 3 em linha) */
+    const vids = videosDe(p).map((v) => {
+      const q = String(v.ratio || "16/9").split("/");
+      return Object.assign({ horiz: q[0] / q[1] >= 1.3, ratio: (v.ratio || "16/9") }, v);
+    });
+    const nv = vids.filter((v) => !v.horiz).length;
+    let iv = 0;
+    const video = vids.length
+      ? '<div class="wrap galeria videos">' +
+        vids.map((v, k) => {
+          let c = "full";
+          if (!v.horiz) { iv++; c = nv === 1 ? "v1" : nv === 2 ? (iv === 1 ? "v2a" : "v2b") : "third"; }
+          return '<div class="' + c + '">' + slot({ ratio: v.ratio, rotulo: "vídeo", caminho: "", video: true, iframe: embed(v.url), alt: (v.titulo || "vídeo") + ": " + p.titulo + (vids.length > 1 ? " (" + (k + 1) + ")" : "") }) + "</div>";
+        }).join("") + "</div>"
+      : "";
     const gal = (p.slots || []).map((s, k) => {
       const q = s.split(":");
       const nome = String(k + 1).padStart(2, "0");

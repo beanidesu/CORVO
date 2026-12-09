@@ -81,6 +81,10 @@ window.CORVO = {
       id: "rosa-teixeira-video", area: "multimedia", titulo: "Rosa & Teixeira", tipo: "vídeo promocional",
       origem: "cliente", cliente: "Rosa & Teixeira", papel: "edição de vídeo",
       resumo: "edição de vídeo da campanha, adaptada para publicidade curta.",
+      videos: [
+        { url: "https://vimeo.com/1253838572", titulo: "versão horizontal", ratio: "16/9" },
+        { url: "https://vimeo.com/1253838595", titulo: "versão vertical", ratio: "5/7" }
+      ],
       tags: ["vídeo", "publicidade"], capa: "16/9", destaque: 3,
       slots: ["half:16/9", "half:16/9", "third:16/9", "third:16/9", "third:16/9"]
     },
@@ -89,7 +93,13 @@ window.CORVO = {
       origem: "cliente", cliente: "AEG", papel: "edição de vídeo",
       resumo: "edição de vídeos da campanha Woolmark.",
       texto: [
-        "dois filmes de 15 segundos para stories, em tom de comédia: uma sessão de terapia onde a lã estragada se resolve com uma máquina AEG certificada Woolmark."
+        "três filmes de 20 segundos para stories, em tom de comédia: uma sessão de terapia onde a lã estragada se resolve com uma máquina AEG certificada Woolmark. o primeiro tem também versão horizontal."
+      ],
+      videos: [
+        { url: "https://vimeo.com/1253838020", titulo: "filme 1, versão horizontal", ratio: "16/9" },
+        { url: "https://vimeo.com/1253838066", titulo: "filme 1, versão vertical", ratio: "9/16" },
+        { url: "https://vimeo.com/1253838093", titulo: "filme 2, versão vertical", ratio: "9/16" },
+        { url: "https://vimeo.com/1253838113", titulo: "filme 3, versão vertical", ratio: "9/16" }
       ],
       tags: ["vídeo", "campanha"], capa: "16/9", destaque: 1,
       slots: ["half:16/9", "half:16/9", "third:16/9", "third:16/9", "third:16/9"]
@@ -190,7 +200,11 @@ window.CORVO = {
         "o projeto vai da estratégia de marca ao manual de normas: propósito, missão, valores e persona, logótipo, cores a preto, amarelo e branco, tipografia com Acumin e Satoshi, iconografia, padrões e aplicações em material de evento e merchandise.",
         "a estratégia de marca foi desenvolvida em grupo, com Marco Zou e Rafael Santos."
       ],
-      partes: ["estratégia de marca", "logótipo", "manual de normas", "aplicações e merchandise"],
+      partes: ["estratégia de marca", "logótipo", "manual de normas", "aplicações e merchandise", "vídeos de divulgação"],
+      videos: [
+        { url: "https://vimeo.com/1253838375", titulo: "save the date", ratio: "9/16" },
+        { url: "https://vimeo.com/1253838392", titulo: "loja", ratio: "9/16" }
+      ],
       tags: ["branding", "identidade visual", "evento"], capa: "16/9",
       slots: ["half:16/9", "half:16/9", "half:16/9", "half:16/9", "full:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "half:16/9", "full:16/9", "full:16/9"]
     },
