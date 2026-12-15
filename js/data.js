@@ -56,7 +56,8 @@ window.CORVO = {
       ],
       partes: ["pesquisa e entrevistas no MAAT", "esboço das máquinas de vending e moodboard", "personagens em pixel art e merch", "testes de usabilidade, avaliação heurística e teste no Maze"],
       tags: ["web app", "game design", "pixel art", "UX"], capa: "1/1",
-      slots: ["full:1.498/1", "full:3.782/1", "third:0.538/1", "third:0.538/1", "third:0.538/1", "full:1.687/1", "half:0.873/1", "half:0.872/1", "full:4.749/1", "full:2.171/1", "third:1.032/1", "third:1.035/1", "third:1.032/1", "full:2.643/1"]
+      continua: true, destaque: 3,
+      slots: ["full:1800/720", "full:1800/719", "full:1800/720", "full:1800/720", "full:1800/720", "full:1800/719", "full:1800/720", "full:1800/720", "full:1800/719", "full:1800/720", "full:1800/720", "full:1800/720", "full:1800/719", "full:1800/720"]
     },
     {
       id: "gods-elements", area: "game-design", titulo: "Gods & Elements", tipo: "jogo de cartas",
@@ -100,7 +101,7 @@ window.CORVO = {
         { url: "https://vimeo.com/1253838572", titulo: "versão horizontal", ratio: "16/9" },
         { url: "https://vimeo.com/1253838595", titulo: "versão vertical", ratio: "5/7" }
       ],
-      tags: ["vídeo", "publicidade"], capa: "16/9", destaque: 3,
+      tags: ["vídeo", "publicidade"], capa: "16/9", destaque: 5,
       slots: ["half:16/9", "half:16/9", "third:16/9", "third:16/9", "third:16/9"]
     },
     {
@@ -148,7 +149,7 @@ window.CORVO = {
         "Verão Marinheiras: monofolha «Marinheiras à vista.», com a gama de Marinheiras Nacional e a novidade Chia Sem Sal 200g."
       ],
       partes: ["campanha de Páscoa", "campanha Massa Mãe", "Verão Marinheiras"],
-      tags: ["press kit", "monofolha", "campanha"], capa: "7/5", destaque: 5,
+      tags: ["press kit", "monofolha", "campanha"], capa: "7/5", destaque: 6,
       slots: ["half:585/829", "half:3/4", "half:4/3", "half:4/3", "half:5/7", "half:5/7", "half:7/10", "half:7/10"]
     },
     {

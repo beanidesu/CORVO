@@ -121,12 +121,13 @@ main:focus { outline: none; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3.2vw, 48px) clamp(16px, 2.2vw, 32px); }
 @media (max-width: 1000px) { .grade { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .grade { grid-template-columns: 1fr; } }
-/* início: 3 fiadas com larguras 8+4, 4+8, 6+6; o par estreito estica até à altura do largo */
+/* início: 3 fiadas com larguras 8+4, 4+8, 6+6; o cartão estreito estica até à altura do largo */
 .dest { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(28px, 3.2vw, 48px) clamp(16px, 2.2vw, 32px); }
 .dest .cartao { display: flex; flex-direction: column; }
 .dest .cartao .slot { flex: 1 1 auto; min-height: 0; }
-.dest .cartao:nth-child(1) { grid-column: span 8; } .dest .cartao:nth-child(2) { grid-column: span 4; }
-.dest .cartao:nth-child(n+3) { grid-column: span 4; }
+.dest .cartao:nth-child(1), .dest .cartao:nth-child(4) { grid-column: span 8; }
+.dest .cartao:nth-child(2), .dest .cartao:nth-child(3) { grid-column: span 4; }
+.dest .cartao:nth-child(n+5) { grid-column: span 6; }
 @media (max-width: 900px) {
   .dest .cartao:nth-child(n) { grid-column: span 12; }
   .dest .cartao .slot { aspect-ratio: 4/3 !important; flex: none; }
@@ -235,6 +236,7 @@ main:focus { outline: none; }
 @media (max-width: 860px) { .proj-info .wrap { grid-template-columns: 1fr; } }
 .proj-capa { padding-bottom: clamp(16px, 2vw, 28px); }
 .galeria { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(12px, 1.6vw, 24px); padding-bottom: clamp(40px, 6vw, 96px); }
+.galeria.continua { gap: 0; } .galeria.continua > div + div { margin-top: -1px; }
 .galeria .full { grid-column: span 6; } .galeria .half { grid-column: span 3; } .galeria .third { grid-column: span 2; }
 .galeria.videos { padding-bottom: clamp(16px, 2vw, 28px); }
 .galeria .v1 { grid-column: 3 / span 2; } .galeria .v2a { grid-column: 2 / span 2; } .galeria .v2b { grid-column: 4 / span 2; }

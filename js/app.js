@@ -116,7 +116,7 @@
   /* ---------- início ---------- */
   function paginaInicio() {
     const destaque = D.projetos.filter((p) => p.destaque).sort((x, y) => x.destaque - y.destaque);
-    const razoes = ["16/9", "auto", "4/3", "4/3", "4/3", "4/3"];
+    const razoes = ["16/9", "auto", "auto", "2/1", "4/3", "4/3"];
     const marq = D.clientes.map((c) => "<span>" + esc(c) + "</span>").join("");
     const marq2 = D.clientes.map((c) => '<span aria-hidden="true">' + esc(c) + "</span>").join("");
     const html =
@@ -264,7 +264,7 @@
       '<section class="proj-info"><div class="wrap"><div><p class="resumo">' + esc(p.resumo) + '</p><div class="texto">' + textos + "</div>" + partes + "</div>" +
       '<dl class="meta">' + linhas.map((l) => "<dt>" + l[0] + "</dt><dd>" + esc(l[1]) + "</dd>").join("") + "</dl></div></section>" +
       video +
-      '<div class="wrap galeria">' + gal + "</div>" +
+      '<div class="wrap galeria' + (p.continua ? " continua" : "") + '">' + gal + "</div>" +
       '<nav class="proj-nav" aria-label="outros projetos"><div class="wrap">' +
       '<a href="#projeto-' + ant.id + '"><span class="cinza peq">/ anterior</span><span class="nome">' + esc(ant.titulo) + '</span><span class="cinza peq">' + esc(ant.tipo) + "</span></a>" +
       '<a href="#projeto-' + seg.id + '"><span class="cinza peq">próximo —</span><span class="nome">' + esc(seg.titulo) + '</span><span class="cinza peq">' + esc(seg.tipo) + "</span></a>" +
