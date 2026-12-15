@@ -140,17 +140,51 @@ window.CORVO = {
 
     /* ---------- design gráfico ---------- */
     {
-      id: "nacional-press-kits", area: "design-grafico", titulo: "Nacional", tipo: "press kits e campanhas",
-      origem: "cliente", cliente: "Nacional", papel: "design gráfico",
-      resumo: "press kits e campanhas em monofolha: Páscoa, Massa Mãe e Verão Marinheiras.",
+      id: "pml", area: "design-grafico", titulo: "Encontros com Autores", tipo: "cartaz e divulgação de temporada",
+      capaUrl: "assets/projetos/pml/capa-encontros.jpg",
+      origem: "cliente", cliente: "Plano Municipal de Leitura de Matosinhos", papel: "design gráfico",
+      ano: "2026–2027", evento: "Biblioteca Municipal Florbela Espanca",
+      resumo: "cartaz da temporada e peças de divulgação de cada sessão, com uma mancha de cor por autor.",
       texto: [
-        "Páscoa: anúncio com o coelho e o ovo («a Páscoa já passou… mas com as farinhas Nacional, o carinho chega sempre a tempo») e a caixa de oferta com farinhas Nacional.",
+        "ciclo «Encontros com Autores» da Biblioteca Municipal Florbela Espanca, no âmbito do Plano Municipal de Leitura de Matosinhos, com sessões de setembro a junho na temporada 2026-2027.",
+        "o sistema gráfico dá a cada autor uma mancha de cor orgânica e um retrato recortado. o mesmo princípio serve o cartaz da temporada, com as várias direções exploradas, e as peças de cada sessão.",
+        "cada sessão tem post e story para as redes sociais. a sessão com António Mota, a 17 de novembro, tem ainda a aplicação a banner de evento de Facebook, ao Site da Cultura, ao catálogo da biblioteca e ao ecrã do quiosque."
+      ],
+      partes: ["propostas de cartaz da temporada", "posts e stories para as redes sociais", "banners para evento, site e catálogo"],
+      tags: ["cartaz", "redes sociais", "banners"], capa: "8/5",
+      slots: [
+        "third:1000/1414", "third:1000/1410", "third:1000/1410",
+        "third:4/5", "third:4/5", "third:4/5", "half:4/5", "half:4/5",
+        "third:9/16", "third:9/16", "third:9/16",
+        "full:1800/942"
+      ]
+    },
+    {
+      id: "nacional-pascoa", area: "design-grafico", titulo: "Nacional Páscoa", tipo: "campanha de Páscoa",
+      capaUrl: "assets/projetos/nacional-pascoa/capa-pascoa.jpg",
+      origem: "cliente", cliente: "Nacional", papel: "design gráfico",
+      resumo: "anúncio e caixa de oferta para a campanha de Páscoa das farinhas Nacional.",
+      texto: [
+        "anúncio com o coelho e o ovo de Páscoa a abraçar um pacote de farinha Nacional Usos Culinários, com a mensagem «a Páscoa já passou… mas com as farinhas Nacional, o carinho chega sempre a tempo».",
+        "caixa de oferta com farinha Nacional, folar e ovos de Páscoa, acompanhada de um postal com o anúncio."
+      ],
+      partes: ["anúncio", "caixa de oferta"],
+      tags: ["campanha", "press kit", "Páscoa"], capa: "4/3", destaque: 6,
+      slots: ["half:926/1317", "half:3/4"]
+    },
+    {
+      id: "nacional-press-kits", area: "design-grafico", titulo: "Nacional", tipo: "press kits e campanhas",
+      capaUrl: "assets/projetos/nacional-press-kits/capa-marinheiras.jpg",
+      origem: "cliente", cliente: "Nacional", papel: "design gráfico",
+      resumo: "press kits e campanhas em monofolha: Massa Mãe e Verão Marinheiras.",
+      texto: [
         "Massa Mãe: kit «Pão Massa Mãe, feito por ti» para a nova linha de farinhas Nacional, com caixa, autocolante da tampa e monofolhas com a receita de pão de sementes, para fazer em casa.",
         "Verão Marinheiras: monofolha «Marinheiras à vista.», com a gama de Marinheiras Nacional e a novidade Chia Sem Sal 200g."
       ],
-      partes: ["campanha de Páscoa", "campanha Massa Mãe", "Verão Marinheiras"],
-      tags: ["press kit", "monofolha", "campanha"], capa: "7/5", destaque: 6,
-      slots: ["half:585/829", "half:3/4", "half:4/3", "half:4/3", "half:5/7", "half:5/7", "half:7/10", "half:7/10"]
+      partes: ["campanha Massa Mãe", "Verão Marinheiras"],
+      tags: ["press kit", "monofolha", "campanha"], capa: "7/5",
+      imagens: ["03", "04", "05", "06", "07", "08"].map((n) => "assets/projetos/nacional-press-kits/" + n + ".jpg"),
+      slots: ["half:4/3", "half:4/3", "half:5/7", "half:5/7", "half:7/10", "half:7/10"]
     },
     {
       id: "adidas-press-kit", area: "design-grafico", titulo: "Adidas", tipo: "monofolha de press kit",
@@ -260,6 +294,26 @@ window.CORVO = {
       ],
       tags: ["web", "landing page", "fictício"], capa: "16/10",
       slots: ["full:16/9", "full:2.7/1", "half:3/2", "half:3/2", "full:4.15/1", "full:2.49/1"]
+    },
+    {
+      id: "utopia-braga", area: "digital", titulo: "Utopia Braga", tipo: "material de evento",
+      capaUrl: "assets/projetos/utopia-braga/capa-braga.jpg",
+      origem: "cliente", ano: "2026",
+      evento: "Utopia Festival Literário, Braga",
+      resumo: "posts, stories e painéis de palco para as sessões do festival, de 13 a 22 de novembro.",
+      texto: [
+        "materiais de comunicação do Utopia Festival Literário, em Braga, de 13 a 22 de novembro: uma peça por sessão, com data, local, convidados e moderação.",
+        "cada sessão tem post e story para as redes sociais e painel para o fundo de palco, com a grelha de retratos dos convidados sobre o fundo cinza e os padrões de pontos azuis do festival. a sessão de 22 de novembro tem ainda uma versão vertical para televisão, e há uma série de peças urgentes."
+      ],
+      partes: ["posts", "stories", "fundos de palco", "versão para televisão"],
+      tags: ["evento", "redes sociais", "palco"], capa: "8/5",
+      slots: [
+        "full:16/9",
+        "third:4/5", "third:4/5", "third:4/5",
+        "third:9/16", "third:9/16", "third:9/16",
+        "full:16/9",
+        "half:4/5", "half:4/5"
+      ]
     },
     {
       id: "utopia-colombia", area: "digital", titulo: "Utopia Colômbia", tipo: "material de evento",
