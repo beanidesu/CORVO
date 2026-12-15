@@ -56,7 +56,7 @@ window.CORVO = {
       ],
       partes: ["pesquisa e entrevistas no MAAT", "esboço das máquinas de vending e moodboard", "personagens em pixel art e merch", "testes de usabilidade, avaliação heurística e teste no Maze"],
       tags: ["web app", "game design", "pixel art", "UX"], capa: "1/1",
-      slots: ["full:1.093/1", "full:1.211/1", "full:1.091/1", "full:0.91/1", "full:1.077/1", "full:1.554/1", "full:1.411/1", "full:1.328/1", "full:0.719/1", "full:1.18/1", "full:1.271/1", "full:1.889/1"]
+      slots: ["full:1.498/1", "full:3.782/1", "third:0.538/1", "third:0.538/1", "third:0.538/1", "full:1.687/1", "half:0.873/1", "half:0.872/1", "full:4.749/1", "full:2.171/1", "third:1.032/1", "third:1.035/1", "third:1.032/1", "full:2.643/1"]
     },
     {
       id: "gods-elements", area: "game-design", titulo: "Gods & Elements", tipo: "jogo de cartas",
