@@ -26,6 +26,7 @@ window.CORVO = {
       { nome: "behance", url: "https://www.behance.net/beatrizalmeida37" }
     ],
     extensaoImagens: "jpg",
+    versao: "5",
     ano: 2026
   },
 
@@ -141,7 +142,7 @@ window.CORVO = {
     /* ---------- design gráfico ---------- */
     {
       id: "pml", area: "design-grafico", titulo: "Encontros com Autores", tipo: "cartaz e divulgação de temporada",
-      capaUrl: "assets/projetos/pml/capa-encontros.jpg",
+      capaUrl: "assets/projetos/pml/capa-pml.jpg",
       origem: "cliente", cliente: "Plano Municipal de Leitura de Matosinhos", papel: "design gráfico",
       ano: "2026–2027", evento: "Biblioteca Municipal Florbela Espanca",
       resumo: "cartaz da temporada e peças de divulgação de cada sessão, com uma mancha de cor por autor.",
@@ -151,7 +152,7 @@ window.CORVO = {
         "cada sessão tem post e story para as redes sociais. a sessão com António Mota, a 17 de novembro, tem ainda a aplicação a banner de evento de Facebook, ao Site da Cultura, ao catálogo da biblioteca e ao ecrã do quiosque."
       ],
       partes: ["propostas de cartaz da temporada", "posts e stories para as redes sociais", "banners para evento, site e catálogo"],
-      tags: ["cartaz", "redes sociais", "banners"], capa: "8/5",
+      tags: ["cartaz", "redes sociais", "banners"], capa: "1/1",
       slots: [
         "third:1000/1414", "third:1000/1410", "third:1000/1410",
         "third:4/5", "third:4/5", "third:4/5", "half:4/5", "half:4/5",
@@ -160,8 +161,19 @@ window.CORVO = {
       ]
     },
     {
+      id: "nacional-massa-mae", area: "design-grafico", titulo: "Nacional Massa Mãe", tipo: "kit e monofolhas",
+      origem: "cliente", cliente: "Nacional", papel: "design gráfico",
+      resumo: "kit «Pão Massa Mãe, feito por ti» para a nova linha de farinhas Nacional.",
+      texto: [
+        "kit «Pão Massa Mãe, feito por ti» para a nova linha de farinhas Nacional, com caixa, autocolante da tampa e monofolhas com a receita de pão de sementes, para fazer em casa."
+      ],
+      partes: ["caixa e autocolante da tampa", "monofolhas com a receita"],
+      tags: ["press kit", "monofolha", "campanha"], capa: "7/5",
+      slots: ["half:4/3", "half:4/3", "half:5/7", "half:5/7"]
+    },
+    {
       id: "nacional-pascoa", area: "design-grafico", titulo: "Nacional Páscoa", tipo: "campanha de Páscoa",
-      capaUrl: "assets/projetos/nacional-pascoa/capa-pascoa.jpg",
+      capaUrl: "assets/projetos/nacional-pascoa/capa-anuncio.jpg",
       origem: "cliente", cliente: "Nacional", papel: "design gráfico",
       resumo: "anúncio e caixa de oferta para a campanha de Páscoa das farinhas Nacional.",
       texto: [
@@ -173,18 +185,15 @@ window.CORVO = {
       slots: ["half:926/1317", "half:3/4"]
     },
     {
-      id: "nacional-press-kits", area: "design-grafico", titulo: "Nacional", tipo: "press kits e campanhas",
-      capaUrl: "assets/projetos/nacional-press-kits/capa-marinheiras.jpg",
+      id: "nacional-marinheiras", area: "design-grafico", titulo: "Nacional Marinheiras", tipo: "monofolha de verão",
       origem: "cliente", cliente: "Nacional", papel: "design gráfico",
-      resumo: "press kits e campanhas em monofolha: Massa Mãe e Verão Marinheiras.",
+      resumo: "monofolha «Marinheiras à vista.» para o verão, com a gama de Marinheiras Nacional.",
       texto: [
-        "Massa Mãe: kit «Pão Massa Mãe, feito por ti» para a nova linha de farinhas Nacional, com caixa, autocolante da tampa e monofolhas com a receita de pão de sementes, para fazer em casa.",
-        "Verão Marinheiras: monofolha «Marinheiras à vista.», com a gama de Marinheiras Nacional e a novidade Chia Sem Sal 200g."
+        "monofolha «Marinheiras à vista.», com a gama de Marinheiras Nacional e a novidade Chia Sem Sal 200g."
       ],
-      partes: ["campanha Massa Mãe", "Verão Marinheiras"],
-      tags: ["press kit", "monofolha", "campanha"], capa: "7/5",
-      imagens: ["03", "04", "05", "06", "07", "08"].map((n) => "assets/projetos/nacional-press-kits/" + n + ".jpg"),
-      slots: ["half:4/3", "half:4/3", "half:5/7", "half:5/7", "half:7/10", "half:7/10"]
+      partes: ["monofolha «Marinheiras à vista.»", "gama e novidade Chia Sem Sal"],
+      tags: ["monofolha", "campanha"], capa: "1/1",
+      slots: ["half:7/10", "half:7/10"]
     },
     {
       id: "adidas-press-kit", area: "design-grafico", titulo: "Adidas", tipo: "monofolha de press kit",

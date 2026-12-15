@@ -54,9 +54,15 @@
       (o.iframe ? "" : ph) + url + "</figure>"
     );
   }
-  function hidratar(raiz) {
-    raiz.querySelectorAll(".slot[data-src]").forEach((f) => {
+  /* carrega cada imagem quando se aproxima do ecrã; se falhar, tenta outra vez (até 3 vezes).
+     as imagens do próprio site levam ?v=versão, para a cache do navegador não guardar uma falha antiga. */
+  const VERSAO = D.site.versao ? String(D.site.versao) : "";
+  const local = (u) => !/^(https?:)?\/\//i.test(u);
+  function carregar(f) {
+    const base = f.getAttribute("data-src");
+    const tentar = (n) => {
       const im = new Image();
+      if (!local(base)) im.referrerPolicy = "no-referrer";
       im.onload = () => {
         im.alt = f.getAttribute("data-alt") || "";
         im.decoding = "async";
@@ -64,8 +70,21 @@
         f.classList.add("tem-img");
         requestAnimationFrame(() => im.classList.add("ok"));
       };
-      im.src = f.getAttribute("data-src");
-    });
+      im.onerror = () => { if (n < 3) setTimeout(() => tentar(n + 1), 700 * (n + 1)); };
+      let u = base;
+      if (local(base)) u += (VERSAO || n ? "?" : "") + (VERSAO ? "v=" + VERSAO : "") + (n ? (VERSAO ? "&" : "") + "t=" + Date.now() : "");
+      im.src = u;
+    };
+    tentar(0);
+  }
+  function hidratar(raiz) {
+    const lista = raiz.querySelectorAll(".slot[data-src]");
+    if (!("IntersectionObserver" in window)) { lista.forEach(carregar); return; }
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); carregar(e.target); } });
+    }, { rootMargin: "900px 0px" });
+    lista.forEach((f) => io.observe(f));
+    limpar.push(() => io.disconnect());
   }
 
   function cartao(p, comArea, ratio) {
