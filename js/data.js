@@ -44,6 +44,21 @@ window.CORVO = {
   projetos: [
     /* ---------- game design ---------- */
     {
+      id: "a-faisca", area: "game-design", titulo: "A Faísca", tipo: "web app narrativa",
+      origem: "académico · IADE", ano: "2026", evento: "MAAT, Lisboa",
+      papel: "pesquisa, personagens, merch e testes de usabilidade",
+      resumo: "web app que transforma a visita ao MAAT num jogo de investigação: há um ladrão no museu e é preciso olhar para as obras para o apanhar.",
+      texto: [
+        "todos olham para o edifício e poucos olham para as obras. foi o que a pesquisa mostrou, entre um questionário com 51 respostas, sete entrevistas no MAAT e treze críticas públicas ao museu: 90% querem uma visita mais imersiva, mas ninguém quer tecnologia imposta. por isso a experiência é opcional, abre pelo QR do bilhete e funciona no browser, sem instalar nada.",
+        "aponta, descobre, acusa. a câmara em AR encontra uma pista escondida na obra, cada pista traz um desafio, e a escolha do culpado só abre depois das seis. no fim, um QR dá desconto no stand da loja e o bilhete inclui uma blind box com uma figura surpresa.",
+        "a guia, A Faísca, e os três suspeitos são a mesma personagem em pixel art, um por cada palavra do nome do museu: o Turista é a arte, o Zelador a arquitetura e o Monitor a tecnologia. o museu passa a ser personagem da própria história.",
+        "o sistema visual vem da arcade dos anos 90 e das máquinas de vending: pixel art, preto, néon, menta e magenta. o retro está na forma; o contraste e os tamanhos de toque são atuais. o protótipo interativo no Figma tem 172 ecrãs e 1207 interações, entre web app, stand e loja. no teste sem moderador no Maze, 45 de 46 tentativas de tarefa terminaram com sucesso; o mapa e a galeria são o que falta afinar."
+      ],
+      partes: ["pesquisa e entrevistas no MAAT", "esboço das máquinas de vending e moodboard", "personagens em pixel art e merch", "testes de usabilidade, avaliação heurística e teste no Maze"],
+      tags: ["web app", "game design", "pixel art", "UX"], capa: "1/1",
+      slots: ["full:1.093/1", "full:1.211/1", "full:1.091/1", "full:0.91/1", "full:1.077/1", "full:1.554/1", "full:1.411/1", "full:1.328/1", "full:0.719/1", "full:1.18/1", "full:1.271/1", "full:1.889/1"]
+    },
+    {
       id: "gods-elements", area: "game-design", titulo: "Gods & Elements", tipo: "jogo de cartas",
       resumo: "jogo de cartas com mais elementos.",
       texto: [
