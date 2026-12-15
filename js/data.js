@@ -26,7 +26,7 @@ window.CORVO = {
       { nome: "behance", url: "https://www.behance.net/beatrizalmeida37" }
     ],
     extensaoImagens: "jpg",
-    versao: "5",
+    versao: "6",
     ano: 2026
   },
 
@@ -142,20 +142,22 @@ window.CORVO = {
     /* ---------- design gráfico ---------- */
     {
       id: "pml", area: "design-grafico", titulo: "Encontros com Autores", tipo: "cartaz e divulgação de temporada",
-      capaUrl: "assets/projetos/pml/capa-pml.jpg",
+      capaUrl: "assets/projetos/pml/capa-cartaz.jpg",
       origem: "cliente", cliente: "Plano Municipal de Leitura de Matosinhos", papel: "design gráfico",
       ano: "2026–2027", evento: "Biblioteca Municipal Florbela Espanca",
       resumo: "cartaz da temporada e peças de divulgação de cada sessão, com uma mancha de cor por autor.",
       texto: [
         "ciclo «Encontros com Autores» da Biblioteca Municipal Florbela Espanca, no âmbito do Plano Municipal de Leitura de Matosinhos, com sessões de setembro a junho na temporada 2026-2027.",
-        "o sistema gráfico dá a cada autor uma mancha de cor orgânica e um retrato recortado. o mesmo princípio serve o cartaz da temporada, com as várias direções exploradas, e as peças de cada sessão.",
-        "cada sessão tem post e story para as redes sociais. a sessão com António Mota, a 17 de novembro, tem ainda a aplicação a banner de evento de Facebook, ao Site da Cultura, ao catálogo da biblioteca e ao ecrã do quiosque."
+        "o sistema gráfico dá a cada autor uma mancha de cor orgânica e um retrato recortado. o cartaz da temporada reúne os oito autores e o mesmo princípio serve as peças de cada sessão.",
+        "cada sessão tem post e story para as redes sociais. a sessão com Marta Pais Oliveira, a 22 de setembro, foi aplicada a vários formatos, do cartaz aos banners. a sessão com António Mota, a 17 de novembro, foi ainda aplicada ao evento de Facebook, ao Site da Cultura, ao catálogo da biblioteca e ao ecrã do quiosque."
       ],
-      partes: ["propostas de cartaz da temporada", "posts e stories para as redes sociais", "banners para evento, site e catálogo"],
-      tags: ["cartaz", "redes sociais", "banners"], capa: "1/1",
+      partes: ["cartaz da temporada", "posts e stories para as redes sociais", "aplicações a evento, catálogo, site e quiosque"],
+      tags: ["cartaz", "redes sociais", "identidade"], capa: "1/1",
       slots: [
-        "third:1000/1414", "third:1000/1410", "third:1000/1410",
-        "third:4/5", "third:4/5", "third:4/5", "half:4/5", "half:4/5",
+        "half:1300/1839", "half:1300/1839",
+        "third:4/5", "third:4/5", "third:4/5",
+        "third:4/5", "third:4/5", "third:4/5",
+        "half:4/5", "half:4/5",
         "third:9/16", "third:9/16", "third:9/16",
         "full:1800/942"
       ]
